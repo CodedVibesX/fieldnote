@@ -21,7 +21,8 @@ let pendingRequest = null;
 let busy = false;
 let deferredNavigation = false;
 let externalReset = false;
-const resetNotice = "Another tab reset the demo. This view now shows the current session.";
+const nativeServer = location.hostname === "127.0.0.1" && location.pathname === "/";
+const resetNotice = !nativeServer ? "The browser engine restarted. The previous session was lost. You now have an empty demo." : "Another tab reset the demo. This view now shows the current session.";
 
 const [tourModule, ledgerModule] = await Promise.allSettled([
   import("./tour.js"), import("./ledger.js")
@@ -48,15 +49,17 @@ new MutationObserver(() => {
 async function exchange(payload) {
   let response, data;
   try {
-    response = payload
+    response = nativeServer ? payload
       ? await fetch("./api/action", {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-Demo-Generation": state.generation },
           body: JSON.stringify(payload)
         })
-      : await fetch("./api/state", { cache: "no-store" });
+      : await fetch("./api/state", { cache: "no-store" })
+      : await (await import("./browser.js")).execute(payload, state?.generation);
     data = await response.json();
   } catch {
+    if (!nativeServer) throw new Error("The browser engine could not load. Check the connection and try again. Restarting clears this demo.");
     throw new Error("No confirmation from the local server. Check the connection and try again.");
   }
   if (response.status !== 200) {
