@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldnote | Fictional work sample</title>
+  <link rel="icon" href="./folio.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./sales.css">
+  <link rel="stylesheet" href="./tour.css">
+  <link rel="stylesheet" href="./ledger.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <div class="wordmark"><img src="./folio.svg" width="30" height="30" alt="">Fieldnote</div>
+      <p class="disclosure">Independent work sample. Not affiliated with Qualitate.</p>
+      <nav aria-label="Workspace">
+        <button data-testid="nav-tour" aria-controls="tour" disabled>Tour</button>
+        <button data-testid="nav-buyer" aria-controls="research" disabled>Research</button>
+        <button data-testid="nav-sales" aria-controls="sales" disabled>Sales</button>
+        <button data-testid="nav-ledger" aria-controls="ledger" disabled>Ledger</button>
+      </nav>
+      <button class="reset" data-testid="reset" aria-expanded="false" aria-controls="confirm-reset" disabled>
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M3 3v5h5M3.3 8a7 7 0 1 1 .4 5"/>
+        </svg>Reset
+      </button>
+    </div>
+    <div id="confirm-reset" hidden>
+      <strong>Clear all demo requests and meetings?</strong>
+      <button class="btn secondary" id="keep" type="button">Cancel</button>
+      <button class="btn" data-testid="reset-yes" type="button">Reset demo</button>
+    </div>
+  </header>
+  <main>
+    <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="worker" hidden>
+      <div><strong>The background job stopped. Restart it to finish the reply.</strong>
+        <p id="worker-note" role="status"></p>
+      </div>
+      <button class="btn" data-testid="restart">Restart job</button>
+    </div>
+    <div id="feedback" role="status" tabindex="-1">Loading Fieldnote…</div>
+    <button class="btn secondary" id="reload" hidden>Try again</button>
+    <section id="tour" aria-label="Tour" hidden></section>
+    <section id="research" aria-labelledby="buyer-title" hidden>
+      <div class="bench-head">
+        <div>
+          <p class="eyebrow signal">Research &nbsp; / &nbsp; Fictional data</p>
+          <h1 id="buyer-title">Plan expert <em>interviews</em></h1>
+        </div>
+      </div>
+      <div class="split">
+        <div>
+          <h2 class="eyebrow" id="choose">Choose a research question</h2>
+          <div id="studies" role="group" aria-labelledby="choose"></div>
+          <form id="request">
+            <label for="identity" class="eyebrow">Fictional buyer</label>
+            <select id="identity" data-testid="buyer"></select>
+            <button type="submit" class="btn" data-testid="submit" aria-describedby="destination">
+              <span id="submit-label">Request demo</span>
+              <svg width="21" height="20" viewBox="0 0 21 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M1 10h18M12 3l7 7-7 7"/>
+              </svg>
+            </button>
+            <p id="destination">Opens in Sales. No messages sent.</p>
+          </form>
+          <div id="request-error" hidden>
+            <p role="alert" id="request-message"></p>
+            <button class="btn secondary" id="discard">Start a new request</button>
+          </div>
+          <section id="mock" aria-labelledby="mock-title">
+            <h2 id="mock-title" class="eyebrow">Mock interview · Optional</h2>
+            <div class="mock-row">
+              <p id="prompt"></p>
+              <div id="answers" role="group" aria-labelledby="prompt"></div>
+            </div>
+            <div id="exchange" aria-live="polite" aria-atomic="true"></div>
+          </section>
+        </div>
+        <section class="ink-panel study-preview" aria-labelledby="study-name">
+          <p class="eyebrow signal">Interview brief &nbsp; / &nbsp; Preview</p>
+          <h2 id="study-name" aria-live="polite" aria-atomic="true"></h2>
+          <h3 class="eyebrow">Proposed experts</h3>
+          <ul id="experts"></ul>
+          <h3 class="eyebrow">Interview plan</h3>
+          <ol id="plan"></ol>
+        </section>
+      </div>
+    </section>
+    <section id="sales" aria-label="Sales" hidden></section>
+    <section id="ledger" aria-label="Ledger" hidden></section>
+  </main>
+  <noscript>Enable JavaScript to explore the fictional studies.</noscript>
+</body>
+</html>

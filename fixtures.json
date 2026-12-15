@@ -1,0 +1,204 @@
+{
+  "studies": [
+    {
+      "id": "payments",
+      "title": "Why are retailers switching payment providers?",
+      "topic": "Payments",
+      "experts": [
+        {
+          "role": "Head of payments",
+          "detail": "Owns the decision to switch providers at a national retailer."
+        },
+        {
+          "role": "Finance director",
+          "detail": "Compares processing costs and the payback period for a switch."
+        },
+        {
+          "role": "Checkout engineer",
+          "detail": "Can explain integration work and migration risks."
+        }
+      ],
+      "plan": [
+        "What triggered the last provider review?",
+        "Which costs changed the shortlist?",
+        "What nearly stopped the migration?"
+      ],
+      "value": 18000,
+      "prompt": "What put a switch on the table?",
+      "choices": [
+        {
+          "id": "price",
+          "label": "Price",
+          "answer": "Processing fees rose after our renewal.",
+          "question": "Which fee changed the economics of staying?",
+          "expert": "Finance director",
+          "why": "They can separate a higher quoted rate from the actual cost per transaction."
+        },
+        {
+          "id": "reliability",
+          "label": "Reliability",
+          "answer": "Checkout failed twice during peak traffic.",
+          "question": "Where did payments fail, and how did you recover?",
+          "expert": "Checkout engineer",
+          "why": "They can trace failures from checkout to authorization and explain the fallback path."
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "What makes a team bring cloud workloads back in house?",
+      "topic": "Cloud infrastructure",
+      "experts": [
+        {
+          "role": "Platform lead",
+          "detail": "Decides where to run production workloads."
+        },
+        {
+          "role": "FinOps manager",
+          "detail": "Models compute spend, transfer fees and staffing costs."
+        },
+        {
+          "role": "Operations director",
+          "detail": "Owns uptime and incident response during the move."
+        }
+      ],
+      "plan": [
+        "Which workload moved first, and why?",
+        "Which costs were missing from the original estimate?",
+        "What would make you return to the cloud?"
+      ],
+      "value": 24000,
+      "prompt": "What made you reconsider the cloud?",
+      "choices": [
+        {
+          "id": "spend",
+          "label": "Cloud spend",
+          "answer": "The bill outgrew our forecast.",
+          "question": "Which workloads drove the largest variance?",
+          "expert": "FinOps manager",
+          "why": "They can compare transfer fees and compute spend with the full cost of ownership."
+        },
+        {
+          "id": "uptime",
+          "label": "Uptime",
+          "answer": "Incidents took too long to resolve.",
+          "question": "How much downtime came from dependencies outside your control?",
+          "expert": "Operations director",
+          "why": "They can reconstruct the last incident and identify recovery constraints."
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "How do investment teams choose research tools?",
+      "topic": "Investment research",
+      "experts": [
+        {
+          "role": "Portfolio manager",
+          "detail": "Allocates the research budget across teams."
+        },
+        {
+          "role": "Research analyst",
+          "detail": "Tests source quality during live diligence."
+        },
+        {
+          "role": "Data procurement lead",
+          "detail": "Negotiates licensing terms and renewal criteria."
+        }
+      ],
+      "plan": [
+        "What question prompted the search for a tool?",
+        "How did analysts compare the sources?",
+        "Which signal mattered most at renewal?"
+      ],
+      "value": 12000,
+      "prompt": "What matters most at renewal?",
+      "choices": [
+        {
+          "id": "quality",
+          "label": "Source quality",
+          "answer": "Our analysts could not verify several claims.",
+          "question": "Which sources changed the investment decision?",
+          "expert": "Research analyst",
+          "why": "They can trace a claim to its source and explain how it affected diligence."
+        },
+        {
+          "id": "terms",
+          "label": "Licensing",
+          "answer": "Sharing limits slowed down our team.",
+          "question": "Which rights were missing from the contract?",
+          "expert": "Data procurement lead",
+          "why": "They can identify which access restrictions affected the renewal decision."
+        }
+      ]
+    }
+  ],
+  "buyers": [
+    {
+      "id": "avery",
+      "name": "Avery Patel",
+      "company": "Alder Ridge",
+      "email": "avery@alder.example",
+      "source": "Research newsletter"
+    },
+    {
+      "id": "rowan",
+      "name": "Rowan Bell",
+      "company": "Juniper Group",
+      "email": "rowan@juniper.example",
+      "source": "Industry event"
+    },
+    {
+      "id": "jules",
+      "name": "Jules Moore",
+      "company": "Cove Partners",
+      "email": "jules@cove.example",
+      "source": "Organic search"
+    },
+    {
+      "id": "mira",
+      "name": "Mira Lin",
+      "company": "Linden Research",
+      "email": "mira@linden.example",
+      "source": "Partner referral"
+    }
+  ],
+  "accounts": [
+    {
+      "domain": "alder.example",
+      "company": "Alder Ridge",
+      "owner": "Noah Ellis"
+    },
+    {
+      "domain": "juniper.example",
+      "account_domain": "capital.juniper.example",
+      "company": "Juniper Capital",
+      "owner": "Elena Chen"
+    },
+    {
+      "domain": "juniper.example",
+      "account_domain": "advisory.juniper.example",
+      "company": "Juniper Advisory",
+      "owner": "Alex Wells"
+    },
+    {
+      "domain": "linden.example",
+      "company": "Linden Research",
+      "owner": "Sam Rivera"
+    }
+  ],
+  "replies": [
+    {
+      "kind": "interested",
+      "text": "Yes, please set up a demo with our team."
+    },
+    {
+      "kind": "uncertain",
+      "text": "Maybe next quarter. Who would be on the call?"
+    },
+    {
+      "kind": "stop",
+      "text": "Please stop contacting me."
+    }
+  ]
+}
